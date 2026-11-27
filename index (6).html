@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PUFITAP</title>
+<style>
+:root{--bg:#05030C;--card:#0E0820;--sec:#170E33;--g1:#7B4DFF;--g2:#CDBBFF;--ac:#FF5C8A;--tx:#F4F0FF;--mut:#9186BD;--bd:#2A1B5E;--glow:123,77,255;--on:#fff;--fd:"Arial Black","Segoe UI Black",Impact,sans-serif;--fm:Consolas,"SF Mono",monospace}
+[data-theme]:not([data-theme=""]){--ac:var(--g2)}
+[data-theme=gold]{--bg:#090B12;--card:#141824;--sec:#1B2232;--g1:#FFC83D;--g2:#FFE69A;--mut:#929BB0;--bd:#293247;--glow:255,200,61;--on:#1a1200}
+[data-theme=cyber]{--bg:#050B1A;--card:#0C1830;--sec:#12254A;--g1:#26C6FF;--g2:#9CEBFF;--bd:#1F3A6E;--glow:38,198,255;--on:#04121f}
+[data-theme=minimal]{--bg:#F6F1E4;--card:#FFFDF6;--sec:#EDE6D2;--g1:#B8860B;--g2:#7a5a08;--tx:#111;--mut:#6B6454;--bd:#D8CFB6;--glow:184,134,11;--on:#fff}
+[data-theme=purple]{--bg:#0A0614;--card:#161026;--sec:#21183B;--g1:#A855F7;--g2:#D8B4FE;--bd:#352757;--glow:168,85,247}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body{background-image:linear-gradient(rgba(var(--glow),.08) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--glow),.08) 1px,transparent 1px);background-size:34px 34px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:480px;height:100dvh;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.logo{font-family:var(--fd);font-style:italic;letter-spacing:.05em;font-size:19px;transform:skewX(-8deg);background:linear-gradient(90deg,var(--g2),var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.av{width:40px;height:40px;border-radius:30% 70% 30% 70%;border:2px solid var(--g1);background:var(--sec);display:grid;place-items:center;font-family:var(--fd);color:var(--g2);cursor:pointer;box-shadow:3px 3px 0 var(--g1)}
+.sp{flex:1}.chip{font-family:var(--fm);font-size:12px;color:var(--mut);line-height:1.3}.chip b{color:var(--g2)}
+main{flex:1;overflow-y:auto;padding:4px 14px 110px;scrollbar-width:none}
+main>section{animation:pg .3s ease}
+@keyframes pg{from{opacity:0;transform:translateX(12px)}}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:456px;display:flex;gap:4px;background:rgba(14,8,32,.9);border:2px solid var(--g1);border-radius:30px;padding:6px;z-index:5;backdrop-filter:blur(14px);box-shadow:0 0 30px rgba(var(--glow),.35),5px 5px 0 rgba(var(--glow),.5)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:6px 0;font:inherit;font-size:10px;display:grid;justify-items:center;gap:2px;min-height:48px;cursor:pointer;border-radius:24px;transition:.25s}
+nav button svg{width:22px;height:22px}
+nav button.on{background:var(--g1);color:var(--on);font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bal{text-align:center;font-family:var(--fm);font-size:44px;font-weight:900;margin-top:2px;text-shadow:0 0 24px rgba(var(--glow),.8)}.bal small{font-size:15px;color:var(--ac);font-family:var(--fd)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:6px 22px 6px 22px;padding:12px;margin:10px 0;box-shadow:4px 4px 0 var(--bd)}
+.row{display:flex;align-items:center;gap:10px}.col{flex:1;min-width:0}
+.h{font-family:var(--fd);font-size:14px}.m{font-size:12px;color:var(--mut)}
+.btn{background:var(--g1);color:var(--on);border:0;padding:10px 16px;font:inherit;font-family:var(--fd);font-size:13px;cursor:pointer;min-height:44px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.95)}.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.35;cursor:not-allowed}.btn.o{background:var(--sec);color:var(--g2)}
+.bar{position:relative;height:12px;background:var(--sec);margin:6px 0;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--ac));transition:width .3s}
+.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,var(--bg) 9px 12px)}
+.stage{position:relative;height:310px;display:grid;place-items:center;perspective:700px;user-select:none;touch-action:manipulation}
+.ring{position:absolute;width:276px;height:276px;border-radius:50%;border:2px dashed rgba(var(--glow),.7);box-shadow:0 0 50px rgba(var(--glow),.3),inset 0 0 50px rgba(var(--glow),.2);animation:spin 24s linear infinite}
+.ring:after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(var(--glow),.4)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.coin{width:220px;height:220px;position:relative;transform-style:preserve-3d;animation:idle 5s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6)) drop-shadow(0 0 26px rgba(var(--glow),.7));border:0;background:none;padding:0}
+.coin svg{width:100%;height:100%;display:block;position:relative;z-index:2}
+.coin:before,.coin:after{content:"";position:absolute;inset:0;background:var(--g1);filter:brightness(.35);clip-path:polygon(50% 0,92% 24%,92% 76%,50% 100%,8% 76%,8% 24%)}
+.coin:before{transform:translateZ(-10px)}.coin:after{transform:translateZ(-5px);filter:brightness(.55)}
+.coin .shine{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;clip-path:polygon(50% 2%,92% 25%,92% 75%,50% 98%,8% 75%,8% 25%)}
+.coin .shine:after{content:"";position:absolute;top:0;bottom:0;width:26%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sh 3.5s infinite}
+@keyframes sh{60%,100%{left:140%}}
+@keyframes idle{0%,100%{transform:rotateY(-16deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(16deg) rotateX(-5deg) translateY(-10px)}}
+.coin.hit{animation:hit .18s}
+@keyframes hit{50%{transform:scale(.88) rotateZ(-3deg)}}
+.fl{position:absolute;font-family:var(--fm);font-weight:900;font-size:26px;color:var(--ac);pointer-events:none;text-shadow:0 0 10px var(--ac);animation:fl .9s forwards;z-index:9}
+@keyframes fl{to{transform:translateY(-100px) scale(1.3);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sc{background:var(--card);border:2px solid var(--bd);border-radius:4px 14px 4px 14px;color:var(--tx);font:inherit;font-size:10px;padding:9px 2px;display:grid;justify-items:center;gap:4px;min-height:58px;cursor:pointer;box-shadow:3px 3px 0 var(--bd)}
+.sc svg{width:22px;height:22px;color:var(--ac)}.sc:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bd)}
+.ico{width:44px;height:44px;background:var(--sec);display:grid;place-items:center;color:var(--ac);flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.ico svg{width:22px;height:22px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1}
+h2{font-family:var(--fd);font-size:22px;margin:8px 0;font-style:italic}
+.top3{display:flex;gap:6px;align-items:flex-end}.top3 .card{flex:1;text-align:center;margin:0}
+.me{border-color:var(--ac);box-shadow:4px 4px 0 var(--ac)}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(3,1,10,.75);display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sh{background:var(--bg);width:100%;max-width:480px;max-height:88dvh;overflow-y:auto;border-radius:26px 26px 0 0;border:2px solid var(--g1);border-bottom:0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));animation:pg .3s;box-shadow:0 -10px 40px rgba(var(--glow),.3)}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--sec);border:2px solid var(--ac);padding:10px 16px;border-radius:4px 16px 4px 16px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center;font-size:14px;box-shadow:4px 4px 0 var(--ac)}
+#toast.on{opacity:1}
+#load{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .5s}
+#load .coin{width:130px;height:130px;margin:0 auto 18px}
+.demo{background:rgba(255,92,138,.12);border:1px dashed var(--ac);color:var(--ac);border-radius:4px 12px 4px 12px;padding:8px;font-size:12px;margin:8px 0}
+input,select{background:var(--sec);color:var(--tx);border:2px solid var(--bd);border-radius:4px 12px 4px 12px;padding:10px;font:inherit;width:100%;min-height:44px}
+.empty{text-align:center;color:var(--mut);padding:24px}
+@media(max-width:340px){.bal{font-size:32px}.coin{width:180px;height:180px}.ring{width:230px;height:230px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.rm *{animation:none!important;transition:none!important}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="load"><div><button class="coin" tabindex="-1" aria-hidden="true"></button><div class="logo" style="font-size:28px">PUFITAP</div><div class="bar" style="width:200px;margin:14px auto"><i id="lb" style="width:0"></i></div><div class="m" id="lt">Loading…</div></div></div>
+<div id="app"><header>
+<div class="logo">PUFITAP</div><div class="sp"></div>
+<div class="chip" style="text-align:right"><b id="hl">Lv 1</b><br><span id="hr">Beginner</span></div>
+<button class="av" id="avb" aria-label="Profile">P</button></header>
+<main id="main"></main></div>
+<nav id="nav"></nav>
+<div id="sheet"><div id="sh"></div></div><div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ===== CONFIG: replace with real backend URLs later ===== */
+const CONFIG={MODE:"local",API_BASE:"https://YOUR-BACKEND/api",ENDPOINTS:{state:"/state",tap:"/tap",upgrade:"/upgrade",daily:"/daily",missions:"/missions",verifySubs:"/subscriptions/verify",referrals:"/referrals",leaderboard:"/leaderboard",tx:"/transactions"}};
+/* ===== i18n ===== */
+const I={uz:{home:"Asosiy",upgrade:"Yangilash",tasks:"Vazifalar",friends:"Do'stlar",rank:"Reyting",boost:"Boost",daily:"Kunlik",comm:"Kanal",energy:"Energiya"},en:{home:"Home",upgrade:"Upgrade",tasks:"Tasks",friends:"Friends",rank:"Ranking",boost:"Boost",daily:"Daily",comm:"Join",energy:"Energy"},ru:{home:"Главная",upgrade:"Улучшения",tasks:"Задания",friends:"Друзья",rank:"Рейтинг",boost:"Буст",daily:"Награда",comm:"Каналы",energy:"Энергия"}};
+const t=k=>(I[S.lang]||I.uz)[k]||k;
+/* ===== LocalDemoAdapter: ONLY place that touches localStorage ===== */
+const KEY="pufitap_v2";
+const DEF=()=>({bal:0,tot:0,en:3000,user:null,ach:{},taps:0,xp:0,lvl:1,up:{multi:0,limit:0,regen:0,passive:0,turbo:0},daily:{day:0,last:0},claimed:{},refs:0,theme:"ink",lang:"uz",rm:0,haptic:1,tx:[],tapReward:1,boost:{turboEnd:0,turboCd:0,refCd:0},subs:{},channels:[{n:"PUFITAP Official",u:"https://t.me/pufitap"},{n:"PUFITAP News",u:"https://t.me/pufitap_news"}],ts:Date.now(),tasks:[{id:"taps",n:"Reach 500 taps",d:"Tap the coin 500 times",goal:500,r:5000,cat:"Beginner"},{id:"earn",n:"Earn 10,000 coins",d:"Collect coins by tapping",goal:10000,r:10000,cat:"Daily"},{id:"upg",n:"Purchase first upgrade",d:"Buy any upgrade",goal:1,r:3000,cat:"Beginner"},{id:"inv",n:"Invite one friend",d:"Use Friends page",goal:1,r:15000,cat:"Referral"},{id:"dly",n:"Claim daily reward",d:"Open Daily rewards",goal:1,r:2000,cat:"Daily"}]});
+const LocalDemoAdapter={
+ load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s?Object.assign(DEF(),s):DEF()}catch(e){console.error(e);return DEF()}},
+ save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){console.error("save failed",e)}},
+ reset(){try{localStorage.removeItem(KEY)}catch(e){}},
+ users(){try{return JSON.parse(localStorage.getItem("pufitap_users2"))||{}}catch(e){return{}}},
+ saveUser(u){const a=this.users();a[u.phone]=u;try{localStorage.setItem("pufitap_users2",JSON.stringify(a))}catch(e){}}
+};
+/* ===== Game rules (shared by the demo adapter) ===== */
+const RANKS=["Beginner","Rookie","Bronze","Silver","Gold","Platinum","Diamond","Elite","Legend"];
+const UP=[{k:"multi",n:"Multitap",d:"+1 coin per tap",b:500,f:2,i:"M12 2v20M2 12h20"},{k:"limit",n:"Energy Limit",d:"+500 max energy",b:400,f:1.8,i:"M13 2L4 14h7l-1 8 9-12h-7z"},{k:"regen",n:"Energy Recovery",d:"+1 energy per second",b:600,f:2,i:"M4 12a8 8 0 1 0 3-6M4 4v5h5"},{k:"passive",n:"Passive Income",d:"+3 coins per second",b:1500,f:2.2,i:"M12 3v18M7 8h7a3 3 0 010 6H8a3 3 0 000 6h9"},{k:"turbo",n:"Turbo",d:"+5s turbo duration",b:1000,f:2,i:"M3 12h6l3-8 3 16 3-8h3"}];
+const DAYS=[500,1000,2500,3000,5000,7500,25000];
+const maxEn=()=>3000+500*S.up.limit, power=()=>(S.tapReward+S.up.multi)*(S.boost.turboEnd>Date.now()?3:1);
+const cost=u=>Math.round(u.b*Math.pow(u.f,S.up[u.k])), need=()=>S.lvl*120, rank=()=>RANKS[Math.min(8,Math.floor((S.lvl-1)/2))];
+const S=LocalDemoAdapter.load(); let dirty=0;
+function log(type,amt,desc){S.tx.unshift({type,amt,desc,at:Date.now()});S.tx.length=Math.min(S.tx.length,200)}
+function add(n,type,desc){S.bal+=n;S.tot+=Math.max(0,n);if(type)log(type,n,desc)}
+function addXP(n){S.xp+=n;while(S.xp>=need()){S.xp-=need();S.lvl++;celebrate("LEVEL "+S.lvl+" · "+rank())}}
+const prog=id=>({taps:S.taps,earn:S.tot,upg:Object.values(S.up).reduce((a,b)=>a+b,0),inv:S.refs,dly:S.daily.day>0})[id]??S.taps;
+const prog2=id=>{const v=prog(id);return v===true?1:v};
+/* ===== PufiAPI service layer: swap adapter for HttpAPIAdapter later ===== */
+const PufiAPI={
+ /* TODO backend: verify Telegram initData on server (HMAC with bot token) – never in frontend */
+ async authenticateUser(){const u=window.Telegram?.WebApp?.initDataUnsafe?.user;return{id:u?.id||"demo-1001",name:S.user?.name||u?.first_name||"P",demo:true}},
+ async getGameState(){return S}, /* GET state */
+ submitTap(){ /* POST /tap {count,ts} – server must validate rate & energy */
+  if(S.en<1)return{ok:false,reason:"energy"};const p=power();S.en--;add(p);S.taps++;addXP(1);dirty=1;return{ok:true,p}},
+ async getEnergy(){return{en:S.en,max:maxEn()}},
+ purchaseUpgrade(k){const u=UP.find(x=>x.k===k),c=cost(u);if(S.bal<c)return{ok:false,reason:"coins"};S.bal-=c;S.up[k]++;log("Upgrade",-c,u.n+" → Lv "+S.up[k]);dirty=1;return{ok:true}},
+ claimDailyReward(){const n=Date.now(),d=S.daily;if(n-d.last<72e6&&d.day>0)return{ok:false};if(n-d.last>1728e5)d.day=0;const a=DAYS[d.day%7];d.day++;d.last=n;add(a,"Daily Reward","Day "+d.day);addXP(20);dirty=1;return{ok:true,a}},
+ getMissions(){return S.tasks.map(x=>({...x,p:Math.min(x.goal,prog2(x.id)),done:!!S.claimed[x.id]}))},
+ claimMission(id){const x=S.tasks.find(q=>q.id===id);if(!x||S.claimed[id]||prog2(id)<x.goal)return{ok:false};S.claimed[id]=1;add(x.r,"Mission Reward",x.n);addXP(40);dirty=1;return{ok:true,r:x.r}},
+ /* Real check = backend calling Telegram Bot API getChatMember. Demo only trusts user's own click. */
+ verifySubscriptions(){return{demo:true,results:S.channels.map(c=>({n:c.n,joined:!!S.subs[c.n]}))}},
+ getReferralData(){return{link:"https://t.me/PufitapBot?start=ref_demo1001",count:S.refs,reward:S.refs*15000}},
+ getLeaderboard(tab){return Object.values(LocalDemoAdapter.users()).sort((a,b)=>b.score-a.score).slice(0,100).map(u=>({n:u.name,lvl:u.lvl,s:u.score,me:!!S.user&&u.phone===S.user.phone}))},
+ getProfile(){return{id:"1001",...S}},
+ getTransactions(f){return S.tx.filter(x=>!f||x.type===f)}
+};
+/* ===== UI helpers ===== */
+const $=s=>document.querySelector(s), fmt=n=>Math.floor(n).toLocaleString("en-US");
+const tg=window.Telegram?.WebApp;
+function hap(){if(S.haptic){try{tg?.HapticFeedback?.impactOccurred("light");navigator.vibrate&&navigator.vibrate(8)}catch(e){}}}
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2000)}
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const ICON={home:"M3 11l9-8 9 8v10H3z",upgrade:"M12 20V4M5 11l7-7 7 7",tasks:"M9 11l3 3 8-8M4 5h8M4 12h3M4 19h16",friends:"M16 11a4 4 0 10-8 0M4 21a8 8 0 0116 0",rank:"M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM5 5H3v2a3 3 0 003 3M19 5h2v2a3 3 0 01-3 3",boost:"M13 2L4 14h7l-1 8 9-12h-7z",daily:"M4 5h16v15H4zM4 10h16M9 3v4M15 3v4",comm:"M21 3L3 11l7 2 2 7 3-5 6 3z",set:"M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3"};
+const COIN=`<svg viewBox="0 0 200 200"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g2)"/><stop offset=".55" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:#14083f"/></linearGradient><linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:#08041a"/><stop offset="1" style="stop-color:#3a1f95"/></linearGradient></defs><polygon points="100,4 184,52 184,148 100,196 16,148 16,52" fill="url(#a)"/><polygon points="100,22 168,61 168,139 100,178 32,139 32,61" fill="url(#b)"/><polygon points="100,4 184,52 100,100 16,52" fill="#fff" opacity=".2"/><path d="M100 22L32 61M100 22l68 39M100 178l68-39M100 178L32 139" stroke="#fff" stroke-opacity=".25" fill="none"/><path d="M82 142V62h34a25 25 0 010 50H82" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="16" transform="translate(3 4)"/><path d="M82 142V62h34a25 25 0 010 50H82" fill="none" stroke="var(--g2)" stroke-width="14" stroke-linejoin="miter"/></svg><div class="shine"></div>`;
+function sheet(html){$("#sh").innerHTML=html+'<button class="btn o" style="width:100%;margin-top:10px" onclick="closeSheet()">Close</button>';$("#sheet").classList.add("on");try{tg?.BackButton?.show()}catch(e){}}
+function closeSheet(){$("#sheet").classList.remove("on");try{tg?.BackButton?.hide()}catch(e){}}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+/* ===== Canvas FX (single canvas, paused when tab hidden) ===== */
+const cv=$("#bg"),cx=cv.getContext("2d");let P=[],raf=0,W=0,H=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener("resize",rs);rs();
+for(let i=0;i<40;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:-.1-Math.random()*.3,r:Math.random()*1.8+.4,l:1,dust:1});
+function burst(x,y,n,big){if(S.rm)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,s=1+Math.random()*(big?7:4);P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,r:Math.random()*3+1,l:1})}}
+function frame(){cx.clearRect(0,0,W,H);const c=getComputedStyle(document.documentElement).getPropertyValue("--glow").trim()||"124,92,255";
+ const g=cx.createRadialGradient(W/2,H*.4,10,W/2,H*.4,Math.max(W,H)*.6);g.addColorStop(0,`rgba(${c},.12)`);g.addColorStop(1,"transparent");cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.dust){if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle=`rgba(${c},.35)`}else{p.vy+=.15;p.l-=.02;if(p.l<=0){P.splice(i,1);continue}cx.fillStyle=`rgba(${c},${p.l})`}
+  cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}
+ raf=requestAnimationFrame(frame)}
+document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);if(!document.hidden)frame()});
+function celebrate(m){burst(W/2,H/2,80,1);toast("🏆 "+m)}
+/* ===== Pages ===== */
+let page="home",shown=0,tabs={lb:"Global",cat:"All"};
+const NAV=["home","upgrade","tasks","friends","rank"];
+function mkNav(){$("#nav").innerHTML=NAV.map(k=>`<button data-p="${k}" class="${k===page?"on":""}" aria-label="${t(k)}">${ic(ICON[k])}<span>${t(k)}</span></button>`).join("")}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){go(b.dataset.p)}});
+function go(p){page=p;mkNav();render();hap()}
+function head(){$("#hl").textContent="Lv "+S.lvl;$("#hr").textContent=rank()}
+function render(){const m=$("#main");head();const f=PAGES[page];m.innerHTML="<section>"+f()+"</section>";m.scrollTop=0;if(page==="home")bindHome()}
+const PAGES={
+home(){return `<div class="bal"><span id="bal">0</span> <small>PUFI</small></div>
+<div class="chip" style="text-align:center">XP <span id="xp"></span> · +<span id="pw"></span> / tap</div><div class="bar"><i id="xpb"></i></div>
+<div class="stage" id="stage"><div class="ring"></div><button class="coin" id="coin" aria-label="Tap coin">${COIN}</button></div>
+<div class="row"><b style="color:var(--g1)">⚡</b><div class="col"><div class="h" id="en"></div><div class="bar"><i id="enb"></i></div></div></div>
+<div class="grid" style="margin-top:10px">${[["boost","boost"],["daily","daily"],["tasks","tasks"],["friends","friends"],["comm","comm"]].map(([k,i])=>`<button class="sc" data-a="${k}">${ic(ICON[i])}${t(k)}</button>`).join("")}</div>
+<div style="text-align:center;margin-top:12px"><button class="btn o" data-a="ach">Achievements</button> <button class="btn o" data-a="set">Settings</button></div>`},
+upgrade(){return "<h2>Upgrade</h2>"+UP.map(u=>{const c=cost(u),l=S.up[u.k];return `<div class="card row"><div class="ico">${ic(u.i)}</div><div class="col"><div class="h">${u.n} <span class="m">Lv ${l} → ${l+1}</span></div><div class="m">${u.d}</div></div><button class="btn" data-up="${u.k}">${fmt(c)}</button></div>`}).join("")+'<div class="m">Special Bonus, Shop and Achievements are planned for the next build.</div>'},
+tasks(){const cats=["All","Daily","Beginner","Referral","Special"];const ms=PufiAPI.getMissions().filter(x=>tabs.cat==="All"||x.cat===tabs.cat);
+ return `<h2>Tasks</h2><div class="tabs">${cats.map(c=>`<button class="btn ${c===tabs.cat?"":"o"}" data-cat="${c}" style="padding:6px;font-size:12px">${c}</button>`).join("")}</div>`+(ms.length?ms.map(x=>`<div class="card"><div class="row"><div class="col"><div class="h">${x.n}</div><div class="m">${x.d} · +${fmt(x.r)}</div></div><button class="btn" data-mc="${x.id}" ${x.done||x.p<x.goal?"disabled":""}>${x.done?"Claimed":x.p<x.goal?"In progress":"Claim"}</button></div><div class="bar"><i style="width:${x.p/x.goal*100}%"></i></div><div class="m">${fmt(x.p)} / ${fmt(x.goal)}</div></div>`).join(""):'<div class="empty">No tasks in this category.</div>')},
+friends(){const r=PufiAPI.getReferralData();return `<h2>Friends</h2><div class="card"><div class="m">Your invite link</div><div class="h" style="word-break:break-all">${r.link}</div><div class="row" style="margin-top:8px"><button class="btn col" data-a="copy">Copy</button><button class="btn col" data-a="share">Telegram share</button></div></div>
+<div class="card row"><div class="col"><div class="h">${r.count} friends</div><div class="m">Rewards: ${fmt(r.reward)} PUFI</div></div><button class="btn o" data-a="addref">+ Test referral</button></div>
+<div class="demo">DEMO MODE: referrals are simulated. Real tracking needs a backend.</div>${r.count?"":'<div class="empty">No friends yet. Share your link to start.</div>'}`},
+rank(){const L=PufiAPI.getLeaderboard(tabs.lb);return `<h2>Ranking</h2><div class="tabs">${["Global","Weekly","Monthly","All Time"].map(c=>`<button class="btn ${c===tabs.lb?"":"o"}" data-lb="${c}" style="padding:6px;font-size:11px">${c}</button>`).join("")}</div><div class="demo">Hozircha faqat shu qurilmada ro'yxatdan o'tgan o'yinchilar ko'rinadi. Barcha qurilmalar uchun umumiy reyting backend talab qiladi. Weekly/Monthly hozir bir xil hisobni ko'rsatadi.</div>`+(L.length?L.map((x,i)=>`<div class="card row${x.me?" me":""}" style="margin:4px 0${i<3?";border-color:var(--g1)":""}"><b style="width:36px;color:var(--g1);font-size:${i<3?20:14}px">#${i+1}</b><div class="col"><div class="h">${esc(x.n)}${x.me?" (siz)":""}</div><div class="m">Lv ${x.lvl}</div></div><b>${fmt(x.s)}</b></div>`).join(""):'<div class="empty">Hali o\'yinchilar yo\'q. Birinchi bo\'ling!</div>')}
+};
+let disp=0;
+function bindHome(){const coin=$("#coin");coin.addEventListener("pointerdown",ev=>{ev.preventDefault();tap(ev)});coin.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap(null)}})}
+function tap(ev){const r=PufiAPI.submitTap();if(!r.ok){toast("Not enough energy. Wait for recovery or use Boost.");return}
+ const st=$("#stage").getBoundingClientRect(),x=ev?ev.clientX:st.left+st.width/2,y=ev?ev.clientY:st.top+st.height/2;
+ const f=document.createElement("div");f.className="fl";f.textContent="+"+r.p;f.style.left=x-st.left-10+"px";f.style.top=y-st.top-20+"px";$("#stage").appendChild(f);setTimeout(()=>f.remove(),900);
+ const c=$("#coin");c.classList.remove("hit");void c.offsetWidth;c.classList.add("hit");burst(x,y,10);hap();upd()}
+function upd(){head();if(page!=="home")return;const b=$("#bal");if(!b)return;
+ $("#en").textContent=t("energy")+": "+fmt(S.en)+" / "+fmt(maxEn());$("#enb").style.width=S.en/maxEn()*100+"%";
+ $("#xp").textContent=S.xp+" / "+need();$("#xpb").style.width=S.xp/need()*100+"%";$("#pw").textContent=power()}
+function tickBal(){disp+=(S.bal-disp)*.15;if(Math.abs(S.bal-disp)<1)disp=S.bal;const b=$("#bal");if(b)b.textContent=fmt(disp);requestAnimationFrame(tickBal)}
+/* ===== Actions & sheets ===== */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-up],[data-mc],[data-cat],[data-lb]");if(!b)return;const d=b.dataset;
+ if(d.up){const r=PufiAPI.purchaseUpgrade(d.up);if(!r.ok)return toast("Not enough coins");burst(innerWidth/2,innerHeight/2,40,1);toast("Upgrade purchased ✔");render();hap()}
+ else if(d.mc){const r=PufiAPI.claimMission(d.mc);if(r.ok){burst(innerWidth/2,innerHeight/2,40,1);toast("+"+fmt(r.r)+" PUFI");render()}}
+ else if(d.cat){tabs.cat=d.cat;render()}else if(d.lb){tabs.lb=d.lb;render()}
+ else if(d.a){const a=d.a;({boost:sBoost,daily:sDaily,comm:sComm,set:sSet,ach:sAch,tasks:()=>go("tasks"),friends:()=>go("friends"),
+  copy(){const l=PufiAPI.getReferralData().link;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("Link copied"),()=>toast("Copy failed. Select the link manually."))},
+  share(){const l=PufiAPI.getReferralData().link,u="https://t.me/share/url?url="+encodeURIComponent(l);tg?.openTelegramLink?tg.openTelegramLink(u):window.open(u,"_blank")},
+  addref(){S.refs++;add(15000,"Referral Reward","Test referral");dirty=1;toast("+15,000 PUFI (demo)");render()}})[a]()}});
+$("#avb").onclick=()=>{const p=PufiAPI.getProfile();sheet(`<h2>Profile</h2><div class="card"><div class="h">${esc(S.user?S.user.name:"Player")} · ${esc(S.user?S.user.phone:"")}</div><div class="m">Lv ${p.lvl} · ${rank()}</div><div class="m">Balance ${fmt(p.bal)} · Earned ${fmt(p.tot)} · Taps ${fmt(p.taps)}</div><div class="m">Missions ${Object.keys(p.claimed).length} · Friends ${p.refs}</div></div><div class="row"><div class="h col">History</div><select id="fl" style="width:auto"><option value="">All</option>${["Upgrade","Daily Reward","Mission Reward","Referral Reward","Boost"].map(x=>`<option>${x}</option>`).join("")}</select></div><div id="txl"></div>`);const f=()=>{const l=PufiAPI.getTransactions($("#fl").value).slice(0,40);$("#txl").innerHTML=l.length?l.map(x=>{const d=new Date(x.at);return `<div class="card row" style="margin:4px 0"><div class="col"><div class="h">${x.type}</div><div class="m">${x.desc} · ${d.toLocaleDateString()} ${d.toLocaleTimeString()}</div></div><b style="color:${x.amt<0?"#ff7b7b":"var(--g1)"}">${x.amt>0?"+":""}${fmt(x.amt)}</b></div>`}).join(""):'<div class="empty">No transactions yet.</div>'};$("#fl").onchange=f;f()};
+function sDaily(){const n=Date.now(),can=S.daily.day===0||n-S.daily.last>=72e6,next=Math.max(0,72e6-(n-S.daily.last));
+ sheet(`<h2>Daily Rewards</h2><div class="m">Streak: ${S.daily.day} day(s)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0">${DAYS.map((a,i)=>`<div class="card" style="margin:0;text-align:center;${i===6?"grid-column:span 2;":""}${i<S.daily.day%7||(S.daily.day>=7&&S.daily.day%7===0)?"border-color:var(--g1)":""}"><div class="m">Day ${i+1}</div><b>${fmt(a)}</b></div>`).join("")}</div><button class="btn" style="width:100%" id="cd" ${can?"":"disabled"}>${can?"Claim reward":"Next in "+Math.ceil(next/36e5*10)/10+"h"}</button>`);
+ $("#cd").onclick=()=>{const r=PufiAPI.claimDailyReward();if(r.ok){burst(innerWidth/2,innerHeight/2,60,1);toast("+"+fmt(r.a)+" PUFI");closeSheet()}}}
+function sBoost(){const n=Date.now(),b=S.boost,tOn=b.turboEnd>n,tc=Math.max(0,b.turboCd-n),rc=Math.max(0,b.refCd-n),dur=10+5*S.up.turbo;
+ sheet(`<h2>Boost</h2><div class="card row"><div class="col"><div class="h">Turbo x3 taps</div><div class="m">${dur}s · cooldown 60s · ${tOn?"ACTIVE":tc?"cooling "+Math.ceil(tc/1e3)+"s":"ready"}</div></div><button class="btn" id="bt" ${tOn||tc?"disabled":""}>Activate</button></div><div class="card row"><div class="col"><div class="h">Energy refill</div><div class="m">Full energy · cooldown 10 min · ${rc?"cooling "+Math.ceil(rc/6e4)+" min":"ready"}</div></div><button class="btn" id="br" ${rc?"disabled":""}>Refill</button></div>`);
+ $("#bt").onclick=()=>{b.turboEnd=Date.now()+dur*1e3;b.turboCd=Date.now()+6e4+dur*1e3;log("Boost",0,"Turbo");dirty=1;toast("Turbo on!");closeSheet();upd()};
+ $("#br").onclick=()=>{S.en=maxEn();b.refCd=Date.now()+6e5;log("Boost",0,"Energy refill");dirty=1;toast("Energy refilled");closeSheet();upd()}}
+function sComm(){const draw=()=>{const v=PufiAPI.verifySubscriptions();sheet(`<h2>JOIN OUR COMMUNITY</h2><div class="demo">DEMO MODE: real subscription checks need a backend using Telegram Bot API getChatMember. Here you mark joins yourself.</div><div class="m">PUFITAP o‘yinini davom ettirish uchun rasmiy kanallarimizga obuna bo‘ling.</div>${S.channels.map((c,i)=>`<div class="card row"><div class="ico">${ic(ICON.comm)}</div><div class="col"><div class="h">${esc(c.n)}</div><div class="m">${S.subs[c.n]?"Marked joined (demo)":"Not joined"}</div></div><a class="btn" style="text-decoration:none;display:grid;place-items:center" href="${esc(c.u)}" target="_blank" rel="noopener" data-j="${i}">Join</a></div>`).join("")}<button class="btn" style="width:100%" id="vs">VERIFY SUBSCRIPTIONS</button>`);
+ document.querySelectorAll("[data-j]").forEach(a=>a.addEventListener("click",()=>{S.subs[S.channels[a.dataset.j].n]=1;dirty=1}));$("#vs").onclick=()=>{const r=PufiAPI.verifySubscriptions().results;toast(r.every(x=>x.joined)?"All channels marked (DEMO, not verified)":"Some channels not marked yet");draw()}};draw()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function sAch(){const mc=Object.keys(S.claimed).length,A=[["First Tap",S.taps,1,500],["1,000 Taps",S.taps,1e3,2000],["10,000 Taps",S.taps,1e4,10000],["First Upgrade",prog("upg"),1,1000],["First Reward",S.daily.day,1,1000],["7-Day Streak",S.daily.day,7,10000],["First Friend",S.refs,1,3000],["10 Friends",S.refs,10,30000],["Mission Master",mc,5,10000],["Coin Collector",S.tot,1e5,20000]];
+sheet("<h2>Achievements</h2>"+A.map(([n,c,g,r],i)=>{const ok=c>=g,d=S.ach[n];return `<div class="card"><div class="row"><div class="col"><div class="h">${n}</div><div class="m">+${fmt(r)} PUFI</div></div><button class="btn" data-n="${i}" ${!ok||d?"disabled":""}>${d?"Claimed":ok?"Claim":"Locked"}</button></div><div class="bar"><i style="width:${Math.min(100,c/g*100)}%"></i></div></div>`}).join(""));
+document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const a=A[b.dataset.n];S.ach[a[0]]=1;add(a[3],"Achievement",a[0]);burst(innerWidth/2,innerHeight/2,60,1);toast("Achievement: "+a[0]);dirty=1;sAch()})}
+function adminLogin(){const p=prompt("Admin parol:");if(p===null)return;if(p!=="sardor")return toast("Parol noto'g'ri");sAdmin()}
+function sAdmin(){const U=Object.values(LocalDemoAdapter.users());
+sheet(`<h2>Admin panel</h2><div class="demo">Parol HTML kodida yozilgan, shuning uchun bu haqiqiy himoya emas. Haqiqiy himoya faqat serverda bo'ladi.</div>
+<div class="card"><div class="h">Statistika</div><div class="m">O'yinchilar (shu qurilma): ${U.length} · Jami ball: ${fmt(U.reduce((a,u)=>a+u.score,0))}</div></div>
+<div class="card"><div class="h">Tap mukofoti</div><input id="ar" type="number" min="1" value="${S.tapReward}"></div>
+<div class="card"><div class="h">Kanallar</div>${S.channels.map((c,i)=>`<div class="row" style="margin:6px 0"><div class="col m">${esc(c.n)}</div><button class="btn o" data-dc="${i}">O'chirish</button></div>`).join("")}<div class="row"><input id="cn" placeholder="Nom | https://t.me/..."><button class="btn" id="ca">Qo'shish</button></div></div>
+<div class="card"><div class="h">Vazifa qo'shish</div><input id="tn" placeholder="Nomi"><input id="tg2" type="number" placeholder="Maqsad (tap soni)" style="margin-top:6px"><input id="tr" type="number" placeholder="Mukofot" style="margin-top:6px"><button class="btn" id="ta" style="width:100%;margin-top:6px">Qo'shish</button></div>
+<div class="card"><div class="h">O'yinchilar</div>${U.map(u=>`<div class="m">${esc(u.name)} · ${esc(u.phone)} · ${fmt(u.score)}</div>`).join("")||'<div class="m">Hali yo\'q</div>'}</div>`);
+$("#ar").onchange=e=>{S.tapReward=Math.max(1,+e.target.value|0||1);dirty=1;upd()};
+document.querySelectorAll("[data-dc]").forEach(b=>b.onclick=()=>{S.channels.splice(+b.dataset.dc,1);dirty=1;sAdmin()});
+$("#ca").onclick=()=>{const [n,u]=$("#cn").value.split("|").map(x=>x.trim());if(!n||!/^https:\/\/t\.me\//.test(u||""))return toast("Format: Nom | https://t.me/...");S.channels.push({n,u});dirty=1;sAdmin()};
+$("#ta").onclick=()=>{const n=$("#tn").value.trim(),g=+$("#tg2").value,r=+$("#tr").value;if(!n||g<1||r<1)return toast("Maydonlarni to'ldiring");S.tasks.push({id:"c"+Date.now(),n,d:"Maxsus vazifa",goal:g,r,cat:"Special"});dirty=1;toast("Vazifa qo'shildi");sAdmin()}}
+function sSet(){sheet(`<h2>Settings</h2><div class="m">Language</div><select id="sl"><option value="uz">O‘zbek</option><option value="en">English</option><option value="ru">Русский</option></select><div class="m" style="margin-top:8px">Theme</div><select id="st"><option value="ink">Ink Violet</option><option value="gold">Gold Premium</option><option value="cyber">Cyber Blue</option><option value="minimal">Minimal Artistic</option><option value="purple">Purple Crystal</option></select>
+<label class="row" style="margin:10px 0"><input type="checkbox" id="sh1" style="width:22px;min-height:0"> Haptic feedback</label><label class="row" style="margin:10px 0"><input type="checkbox" id="sr" style="width:22px;min-height:0"> Reduced motion</label>
+<button class="btn o" style="width:100%;margin-top:10px" id="rd">Reset demo data</button><button class="btn" style="width:100%;margin-top:10px" id="adm">Admin panel</button>`);
+ $("#adm").onclick=adminLogin;
+ $("#sl").value=S.lang;$("#st").value=S.theme;$("#sh1").checked=!!S.haptic;$("#sr").checked=!!S.rm;
+ $("#sl").onchange=e=>{S.lang=e.target.value;dirty=1;mkNav();render()};$("#st").onchange=e=>{S.theme=e.target.value;applyTheme();dirty=1};
+ $("#sh1").onchange=e=>{S.haptic=+e.target.checked;dirty=1};$("#sr").onchange=e=>{S.rm=+e.target.checked;applyTheme();dirty=1};
+ $("#rd").onclick=()=>{if(confirm("Reset all demo data?")){LocalDemoAdapter.reset();location.reload()}}}
+function applyTheme(){document.documentElement.dataset.theme=S.theme==="ink"?"":S.theme;document.body.classList.toggle("rm",!!S.rm)}
+/* ===== Game loop: energy regen + passive income, throttled save ===== */
+setInterval(()=>{if(document.hidden)return;const m=maxEn();if(S.en<m){S.en=Math.min(m,S.en+1+S.up.regen);dirty=1}if(S.up.passive){add(3*S.up.passive);dirty=1}upd()},1000);
+setInterval(()=>{if(dirty){sync();dirty=0}},2000);
+addEventListener("beforeunload",sync);
+function sync(){LocalDemoAdapter.save(S);if(S.user)LocalDemoAdapter.saveUser({phone:S.user.phone,name:S.user.name,lvl:S.lvl,score:S.tot})}
+/* ===== Boot ===== */
+window.addEventListener("error",e=>{console.error(e.error||e.message);toast("Something went wrong. Check console.")});
+try{if(tg){tg.ready();tg.expand();tg.BackButton?.onClick(closeSheet)}}catch(e){console.warn(e)}
+{const tu=tg?.initDataUnsafe?.user;S.user={name:tu?.first_name||"Guest",phone:tu?"tg"+tu.id:"guest"}}
+applyTheme();document.querySelectorAll("#load .coin").forEach(c=>c.innerHTML=COIN);mkNav();frame();tickBal();
+PufiAPI.authenticateUser().then(u=>{$("#avb").textContent=(u.name||"P")[0].toUpperCase()});
+let pr=0;const li=setInterval(()=>{pr+=8+Math.random()*14;$("#lb").style.width=Math.min(100,pr)+"%";if(pr>=100){clearInterval(li);$("#load").style.opacity=0;setTimeout(()=>$("#load").remove(),500);render()}},120);
+</script></body></html>
